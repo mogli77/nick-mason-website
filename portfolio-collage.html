@@ -215,37 +215,67 @@
         .pf-s2 .f2 { left: 50.6%; top: 0; width: 49.4%; height: 43.4%; }
         .pf-s2 .f3 { left: 50.6%; top: 45%; width: 49.4%; height: 55%; }
 
-        /* Kitchen, dusk exterior and timber details. The gate joint
-           straddles the rafters and the dining room below. */
-        .pf-courtyard .f1 { left: 0; top: 0; width: 100%; height: 26.96%; }
-        .pf-courtyard .f2 { left: 0; top: 28.618%; width: 100%; height: 26.96%; }
-        .pf-courtyard .f3 { left: 5.9%; top: 31.447%; width: 28.8%; height: 7.761%; z-index: 3; }
-        .pf-courtyard .f4 { left: 0; top: 56.508%; width: 22.4%; height: 13.581%; }
-        .pf-courtyard .f5 { left: 24.8%; top: 56.508%; width: 22.4%; height: 13.581%; }
-        .pf-courtyard .f6 { left: 49.6%; top: 56.508%; width: 50.4%; height: 13.581%; }
-        .pf-courtyard .f7 { left: 82%; top: 66.694%; width: 14%; height: 8.488%; z-index: 3; }
-        .pf-courtyard .f8 { left: 0; top: 70.897%; width: 48%; height: 29.103%; }
-        .pf-courtyard .f9 { left: 52%; top: 70.897%; width: 48%; height: 29.103%; }
-
-        /* ---- s2.5: entry, garden and sink. The courtyard portrait
-           crosses the seam into the full-width skylight in s7. ---- */
+        /* The courtyard portrait bridges the sink and the skylight in s7. */
         .pf-s25 { z-index: 2; }
-        .pf-s25 .f1 {
-            left: calc(0px - var(--pf-flow-gutter));
-            top: 0;
-            width: calc(100% + var(--pf-flow-gutter) + var(--pf-flow-gutter));
-            height: 37.17%;
+
+        /* Match the neighboring spreads' 1.2% gutter on both axes.
+           Only the four overlapping photos stay absolutely positioned. */
+        @media (min-width: 768px) {
+            .pf-courtyard .pf-canvas,
+            .pf-s25 .pf-canvas {
+                display: grid;
+                gap: 1.14vw;
+            }
+            .pf-courtyard .pf-frame:not(.pf-raised),
+            .pf-s25 .pf-frame:not(.pf-raised) {
+                position: relative;
+                min-width: 0;
+                min-height: 0;
+            }
+
+            /* The narrow third track keeps the lower pair centered while
+               the rafter photograph extends across the midpoint. */
+            .pf-courtyard .pf-canvas {
+                grid-template:
+                    "kitchen kitchen kitchen kitchen"  66.67fr
+                    "dusk    dusk    dusk    dusk"     66.67fr
+                    "wall    gate    beams   beams"    34.5fr
+                    "counter counter counter dining"   74.1fr
+                    / 23fr 23fr 1fr 49.4fr;
+            }
+            .pf-courtyard .f1 { grid-area: kitchen; }
+            .pf-courtyard .f2 { grid-area: dusk; }
+            .pf-courtyard .f3 { grid-area: dusk; left: 5.9%; top: 10.5%; width: 28.8%; aspect-ratio: 3 / 2; z-index: 3; }
+            .pf-courtyard .f4 { grid-area: wall; }
+            .pf-courtyard .f5 { grid-area: gate; }
+            .pf-courtyard .f6 { grid-area: beams; }
+            .pf-courtyard .f7 { left: 82%; top: 67.37%; width: 14%; aspect-ratio: 2 / 3; z-index: 3; }
+            .pf-courtyard .f8 { grid-area: counter; }
+            .pf-courtyard .f9 { grid-area: dining; }
+
+            /* Two columns for the table, bedroom pair and porch. The
+               garden triptych and sink share the other three columns. */
+            .pf-s25 .pf-canvas {
+                grid-template:
+                    "entry entry entry entry entry" 70.17fr
+                    "table table steps wall  path"  28.56fr
+                    "table table sink  sink  sink"  28.82fr
+                    "bed   nook  sink  sink  sink"  28.56fr
+                    "porch porch sink  sink  sink"  26.19fr
+                    / 1fr 1fr 1fr 1fr 1fr;
+            }
+            .pf-s25 .f1 { grid-area: entry; margin-inline: calc(0px - var(--pf-flow-gutter)); }
+            .pf-s25 .f2 { left: 13%; top: 7.7%; width: 23.6%; aspect-ratio: 2 / 3; z-index: 3; }
+            .pf-s25 .f3 { grid-area: table; }
+            .pf-s25 .f4 { grid-area: steps; }
+            .pf-s25 .f5 { grid-area: wall; }
+            .pf-s25 .f6 { grid-area: path; }
+            .pf-s25 .f7 { grid-area: bed; }
+            .pf-s25 .f8 { grid-area: nook; }
+            .pf-s25 .f9 { grid-area: porch; }
+            .pf-s25 .f10 { grid-area: sink; }
+            .pf-s25 .f11 { left: 74%; bottom: -12.4%; width: 22%; aspect-ratio: 2 / 3; z-index: 4; }
         }
-        .pf-s25 .f2 { left: 13%; top: 7.635%; width: 23.6%; height: 18.77%; z-index: 3; }
-        .pf-s25 .f3 { left: 0; top: 39.29%; width: 37.5%; height: 29.639%; }
-        .pf-s25 .f4 { left: 40.6%; top: 39.29%; width: 18.2%; height: 14.475%; }
-        .pf-s25 .f5 { left: 61.2%; top: 39.29%; width: 18.2%; height: 14.475%; }
-        .pf-s25 .f6 { left: 81.8%; top: 39.29%; width: 18.2%; height: 14.475%; }
-        .pf-s25 .f7 { left: 0; top: 69.83%; width: 18.9%; height: 15.005%; }
-        .pf-s25 .f8 { left: 20%; top: 69.83%; width: 18.9%; height: 15.005%; }
-        .pf-s25 .f9 { left: 0; top: 85.684%; width: 37.5%; height: 13.256%; }
-        .pf-s25 .f10 { left: 43.1%; top: 54.772%; width: 56.9%; height: 45.228%; }
-        .pf-s25 .f11 { left: 74%; top: 94.698%; width: 22%; height: 17.497%; z-index: 4; }
 
         /* ---- s7: glowing skylight ---- */
         .pf-s7 .f1 { left: 0; top: 0; width: 100%; height: 100%; }
@@ -525,7 +555,7 @@
             </section>
 
             <section class="pf-block pf-courtyard" data-nav-theme="light" aria-label="Kitchen, courtyard and timber details">
-                <div class="pf-canvas" style="aspect-ratio: 1000 / 2474;">
+                <div class="pf-canvas" style="aspect-ratio: 1000 / 2455.4;">
                     <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/selects/web/R0012124.JPG" alt="Bright kitchen with two pendants" width="6000" height="4000"></figure>
                     <figure class="pf-frame f2"><img loading="lazy" decoding="async" src="images/selects/web/R0012259.JPG" alt="Trees reflected in the glass facade at dusk" width="6000" height="4000"></figure>
                     <figure class="pf-frame f3 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/R0012226.JPG" alt="Gable in the last light" width="6000" height="4000"></figure>
@@ -539,7 +569,7 @@
             </section>
 
             <section class="pf-block pf-s25" aria-label="Section 2.5 — entry, garden and interiors">
-                <div class="pf-canvas" style="aspect-ratio: 1000 / 1886;">
+                <div class="pf-canvas" style="aspect-ratio: 1000 / 1871;">
                     <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011631.JPG" alt="Wood-clad entry ceiling and pendant at Hope Ranch" width="2400" height="1600"></figure>
                     <figure class="pf-frame f2 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/R0012515.JPG" alt="Sunlight on the open studio doors" width="4000" height="6000"></figure>
                     <figure class="pf-frame f3"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/Roll1_143683KM212005-R1-E028.jpg" alt="Dining nook table and chairs on film at Hope Ranch" width="1609" height="2400"></figure>
