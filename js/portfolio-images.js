@@ -84,13 +84,13 @@
                 .join(', ');
             img.addEventListener('error', () => restoreOriginal(img), { once: true });
 
-            // Quietly stage the first collage spread behind the hero and the
+            // Quietly stage the first photograph behind the hero and the
             // direct-nav About portrait. Both use small responsive candidates,
             // so they are ready at the moment the visitor leaves the hero
             // without competing at normal/high priority with its video.
             const quietPreload =
                 img.classList.contains('about-photo-final') ||
-                img.closest('.pf-s1');
+                img.closest('.pf-flow > .pf-block:first-child');
             if (quietPreload) {
                 img.fetchPriority = 'low';
                 img.loading = 'eager';
@@ -115,6 +115,25 @@
         });
     });
     addedImageObserver.observe(body, { childList: true, subtree: true });
+
+    // Wait until Work in Progress approaches the screen, then load enough
+    // responsive images on either side to cover a quick flick in Safari.
+    const strip = document.querySelector('.crew-strip-viewport');
+    if (strip && 'IntersectionObserver' in window) {
+        const approachingStrip = new IntersectionObserver((entries, observer) => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            const nearby = new IntersectionObserver((photos, queue) => {
+                for (const photo of photos) {
+                    if (!photo.isIntersecting) continue;
+                    photo.target.loading = 'eager';
+                    queue.unobserve(photo.target);
+                }
+            }, { root: strip, rootMargin: '0px 1400px' });
+            strip.querySelectorAll('img').forEach(img => nearby.observe(img));
+        }, { rootMargin: '650px 0px' });
+        approachingStrip.observe(strip);
+    }
 
     const refreshSizes = () => {
         resizeFrame = null;

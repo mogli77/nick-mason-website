@@ -53,6 +53,15 @@
 
         .portfolio-page { background-color: #f8f7f4; }
 
+        .crew-strip-viewport {
+            cursor: grab;
+            overscroll-behavior-x: contain;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .crew-strip-viewport.is-dragging { cursor: grabbing; }
+
         /* Final About portrait: deliberately restrained beside the copy. */
         .portfolio-page .about-image img.about-photo-final {
             width: auto;
@@ -76,8 +85,7 @@
             margin: 0 auto clamp(1rem, 2vw, 2.25rem);
         }
 
-        /* s1 and s2 sit almost touching in the reference; the new Hope
-           Ranch chapter after s2 returns to the shared project rhythm. */
+        /* Keep a short pause before the interior collage. */
         .pf-s1 { margin-bottom: clamp(0.6rem, 1.4vw, 1.5rem); }
 
         /* Full photographic plates break through the collage gutter. */
@@ -178,8 +186,9 @@
             }
         }
 
-        /* Geometry begins with the measured REFERENCE_v4 composition, then
-           incorporates the client's numbered crop and spacing refinements. */
+        /* Original section numbers stay aligned with REFERENCE_v4. The
+           December additions follow Kelly's three Miro compositions. */
+        .pf-dusk .f1 { inset: 0; }
 
         /* ---- s1: La Marina entry collage; shared 1.2% gutters ---- */
         .pf-s1 .f1 { left: 0; top: 0; width: 49.4%; height: 46.8%; }
@@ -187,29 +196,59 @@
         .pf-s1 .f3 { left: 0; top: 48%; width: 49.4%; height: 52%; }
         .pf-s1 .f4 { left: 50.6%; top: 0; width: 49.4%; height: 100%; }
 
+        /* Kitchen and living room, then staggered columns. The small
+           kitchen portrait overlaps both columns at the row break. */
+        .pf-interiors .f1 { left: 0; top: 0; width: 100%; height: 32.222%; }
+        .pf-interiors .f2 { left: 0; top: 32.85%; width: 30%; height: 21.739%; }
+        .pf-interiors .f3 { left: 32%; top: 32.85%; width: 68%; height: 28.116%; }
+        .pf-interiors .f3 img { object-position: left center; }
+        .pf-interiors .f4 { left: 22%; top: 52.464%; width: 17%; height: 12.319%; z-index: 3; }
+        .pf-interiors .f5 { left: 0; top: 55.556%; width: 30%; height: 21.739%; }
+        .pf-interiors .f6 { left: 32%; top: 61.932%; width: 68%; height: 21.884%; }
+        .pf-interiors .f7 { left: 0; top: 78.261%; width: 30%; height: 21.739%; }
+        .pf-interiors .f8 { left: 32%; top: 84.783%; width: 21%; height: 15.217%; }
+        .pf-interiors .f9 { left: 55.5%; top: 84.783%; width: 21%; height: 15.217%; }
+        .pf-interiors .f10 { left: 79%; top: 84.783%; width: 21%; height: 15.217%; }
+
         /* ---- s2: patio tall + hedge/pergola column, aligned and bottom-locked ---- */
         .pf-s2 .f1 { left: 0; top: 0; width: 49.4%; height: 100%; }
         .pf-s2 .f2 { left: 50.6%; top: 0; width: 49.4%; height: 43.4%; }
         .pf-s2 .f3 { left: 50.6%; top: 45%; width: 49.4%; height: 55%; }
 
-        /* ---- s2.5: Hope Ranch — full-width entry detail followed by the
-           interior/exterior collage measured from the client mockup ---- */
+        /* Kitchen, dusk exterior and timber details. The gate joint
+           straddles the rafters and the dining room below. */
+        .pf-courtyard .f1 { left: 0; top: 0; width: 100%; height: 26.96%; }
+        .pf-courtyard .f2 { left: 0; top: 28.618%; width: 100%; height: 26.96%; }
+        .pf-courtyard .f3 { left: 5.9%; top: 31.447%; width: 28.8%; height: 7.761%; z-index: 3; }
+        .pf-courtyard .f4 { left: 0; top: 56.508%; width: 22.4%; height: 13.581%; }
+        .pf-courtyard .f5 { left: 24.8%; top: 56.508%; width: 22.4%; height: 13.581%; }
+        .pf-courtyard .f6 { left: 49.6%; top: 56.508%; width: 50.4%; height: 13.581%; }
+        .pf-courtyard .f7 { left: 82%; top: 66.694%; width: 14%; height: 8.488%; z-index: 3; }
+        .pf-courtyard .f8 { left: 0; top: 70.897%; width: 48%; height: 29.103%; }
+        .pf-courtyard .f9 { left: 52%; top: 70.897%; width: 48%; height: 29.103%; }
+
+        /* ---- s2.5: entry, garden and sink. The courtyard portrait
+           crosses the seam into the full-width skylight in s7. ---- */
+        .pf-s25 { z-index: 2; }
         .pf-s25 .f1 {
             left: calc(0px - var(--pf-flow-gutter));
             top: 0;
             width: calc(100% + var(--pf-flow-gutter) + var(--pf-flow-gutter));
-            height: 36.6%;
+            height: 37.17%;
         }
-        .pf-s25 .f2 { left: 0; top: 37.8%; width: 39.4%; height: 30.8%; }
-        .pf-s25 .f3 { left: 40.6%; top: 37.8%; width: 19%; height: 16%; }
-        .pf-s25 .f4 { left: 60.8%; top: 37.8%; width: 19%; height: 16%; }
-        .pf-s25 .f5 { left: 81%; top: 37.8%; width: 19%; height: 16%; }
-        .pf-s25 .f6 { left: 40.6%; top: 55%; width: 59.4%; height: 22.1%; }
-        .pf-s25 .f7 { left: 0; top: 69.8%; width: 19.1%; height: 15.6%; }
-        .pf-s25 .f8 { left: 20.3%; top: 69.8%; width: 19.1%; height: 15.6%; }
-        .pf-s25 .f9 { left: 0; top: 86.3%; width: 39.4%; height: 13.7%; }
-        .pf-s25 .f10 { left: 40.6%; top: 78.3%; width: 59.4%; height: 21.7%; }
-        .pf-s25 .f11 { left: 76.8%; top: 73.7%; width: 15.9%; height: 13.2%; z-index: 3; }
+        .pf-s25 .f2 { left: 13%; top: 7.635%; width: 23.6%; height: 18.77%; z-index: 3; }
+        .pf-s25 .f3 { left: 0; top: 39.29%; width: 37.5%; height: 29.639%; }
+        .pf-s25 .f4 { left: 40.6%; top: 39.29%; width: 18.2%; height: 14.475%; }
+        .pf-s25 .f5 { left: 61.2%; top: 39.29%; width: 18.2%; height: 14.475%; }
+        .pf-s25 .f6 { left: 81.8%; top: 39.29%; width: 18.2%; height: 14.475%; }
+        .pf-s25 .f7 { left: 0; top: 69.83%; width: 18.9%; height: 15.005%; }
+        .pf-s25 .f8 { left: 20%; top: 69.83%; width: 18.9%; height: 15.005%; }
+        .pf-s25 .f9 { left: 0; top: 85.684%; width: 37.5%; height: 13.256%; }
+        .pf-s25 .f10 { left: 43.1%; top: 54.772%; width: 56.9%; height: 45.228%; }
+        .pf-s25 .f11 { left: 74%; top: 94.698%; width: 22%; height: 17.497%; z-index: 4; }
+
+        /* ---- s7: glowing skylight ---- */
+        .pf-s7 .f1 { left: 0; top: 0; width: 100%; height: 100%; }
 
         /* ---- s3: cascading layers (client mockup): girl floats inset,
            topmost layer — lapping the video's edge on her left and the
@@ -222,23 +261,9 @@
         /* ---- s4: pool reflection, full-column portrait plate ---- */
         .pf-s4 .f1 { left: 0; top: 0; width: 100%; height: 100%; }
 
-        /* ---- s5: pendant ceiling + dog inset + Hope Ranch detail row ---- */
-        .pf-s5 .f1 { left: 0; top: 0; width: 100%; height: 57.4%; }
-        .pf-s5 .f2 { left: 61.3%; top: 12.2%; width: 32.4%; height: 18.6%; z-index: 3; }
-        .pf-s5 .f3 { left: 0; top: 58.5%; width: 32.5%; height: 41.5%; }
-        .pf-s5 .f4 { left: 33.75%; top: 58.5%; width: 32.5%; height: 41.5%; }
-        .pf-s5 .f5 { left: 67.5%; top: 58.5%; width: 32.5%; height: 41.5%; }
-
-        /* ---- s6: Hope Ranch exterior/bedroom + stone bench; courtyard
-           portrait bridges the white seam into the dark skylight below ---- */
-        .pf-s6 { z-index: 2; }
-        .pf-s6 .f1 { left: 0; top: 0; width: 61.5%; height: 100%; }
-        .pf-s6 .f2 { left: 62.7%; top: 0; width: 37.3%; height: 53.7%; }
-        .pf-s6 .f3 { left: 62.7%; top: 54.9%; width: 37.3%; height: 45.1%; }
-        .pf-s6 .f4 { left: 75.5%; top: 89.5%; width: 21.5%; height: 30.6%; z-index: 4; }
-
-        /* ---- s7: glowing skylight ---- */
-        .pf-s7 .f1 { left: 0; top: 0; width: 100%; height: 100%; }
+        /* ---- s5: pendant ceiling + dog inset ---- */
+        .pf-s5 .f1 { inset: 0; }
+        .pf-s5 .f2 { left: 61.3%; top: 21.25%; width: 32.4%; height: 32.4%; z-index: 3; }
 
         /* ---- s8: the whole El Monte cluster, with a tighter top triptych ---- */
         .pf-s8 .f1 { left: 0; top: 0; width: 41.1%; height: 22.8%; }
@@ -385,6 +410,8 @@
             .portfolio-page .about-image img.about-photo-final {
                 width: 100%;
                 height: auto;
+                /* Reserve the portrait before it loads on a direct About jump. */
+                aspect-ratio: 1023 / 1537;
             }
 
             /* clear the fixed nav (~90px on mobile) so the About headline
@@ -459,12 +486,33 @@
 
         <!-- Free-scroll portfolio collage (sections numbered to match REFERENCE_v4) -->
         <div class="pf-flow">
+            <section class="pf-block pf-bleed pf-dusk" data-nav-theme="light" aria-label="Street view at dusk">
+                <div class="pf-canvas" style="aspect-ratio: 3 / 2;">
+                    <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/selects/web/R0012576.JPG" alt="Street elevation under tall trees at dusk" width="6000" height="4000"></figure>
+                </div>
+            </section>
+
             <section class="pf-block pf-s1" aria-label="Section 1 — La Marina entry collage">
                 <div class="pf-canvas" style="aspect-ratio: 1.366;">
                     <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/projects/la-marina/web/R0010071.jpg" alt="La Marina entry" width="2400" height="1600"></figure>
                     <figure class="pf-frame f2 pf-raised"><img loading="lazy" decoding="async" src="images/projects/la-marina/web/DSC05077.jpg" alt="Fruit tree shadow on the wall" width="2400" height="1603"></figure>
                     <figure class="pf-frame f3"><img loading="lazy" decoding="async" src="images/selects/web/58-A001C0013_250313_Y0PG01.jpg" alt="Aerial view of the property" width="2400" height="1600"></figure>
                     <figure class="pf-frame f4"><img loading="lazy" decoding="async" src="images/projects/la-marina/web/R0010232.jpg" alt="Interior opening to the garden" width="1600" height="2400"></figure>
+                </div>
+            </section>
+
+            <section class="pf-block pf-interiors" data-nav-theme="light" aria-label="Kitchen, living room and garden details">
+                <div class="pf-canvas" style="aspect-ratio: 1000 / 2070;">
+                    <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/selects/web/R0012439.JPG" alt="Dark wood kitchen opening into a sunlit living room" width="6000" height="4000"></figure>
+                    <figure class="pf-frame f2"><img loading="lazy" decoding="async" src="images/selects/web/R0012454.JPG" alt="Stone counter and drawer pulls" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f3"><img loading="lazy" decoding="async" src="images/selects/web/R0012573.JPG" alt="White stucco garage beneath the trees" width="6000" height="4000"></figure>
+                    <figure class="pf-frame f4 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/R0012534.JPG" alt="Kitchen island under warm pendant lights" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f5"><img loading="lazy" decoding="async" src="images/selects/web/R0012554.JPG" alt="Dining table facing illuminated shelves" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f6"><img loading="lazy" decoding="async" src="images/selects/web/R0012457.JPG" alt="Dining room looking toward the kitchen" width="6000" height="4000"></figure>
+                    <figure class="pf-frame f7"><img loading="lazy" decoding="async" src="images/selects/web/R0012373.JPG" alt="Dappled shadows on the door" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f8"><img loading="lazy" decoding="async" src="images/selects/web/R0012396.JPG" alt="Shadows across stone steps" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f9"><img loading="lazy" decoding="async" src="images/selects/web/R0012557.JPG" alt="Living room seen from the hallway" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f10"><img loading="lazy" decoding="async" src="images/selects/web/R0012429.JPG" alt="Light across the fireplace" width="4000" height="6000"></figure>
                 </div>
             </section>
 
@@ -476,19 +524,39 @@
                 </div>
             </section>
 
-            <section class="pf-block pf-s25" aria-label="Section 2.5 — Hope Ranch">
-                <div class="pf-canvas" style="aspect-ratio: 0.549;">
+            <section class="pf-block pf-courtyard" data-nav-theme="light" aria-label="Kitchen, courtyard and timber details">
+                <div class="pf-canvas" style="aspect-ratio: 1000 / 2474;">
+                    <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/selects/web/R0012124.JPG" alt="Bright kitchen with two pendants" width="6000" height="4000"></figure>
+                    <figure class="pf-frame f2"><img loading="lazy" decoding="async" src="images/selects/web/R0012259.JPG" alt="Trees reflected in the glass facade at dusk" width="6000" height="4000"></figure>
+                    <figure class="pf-frame f3 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/R0012226.JPG" alt="Gable in the last light" width="6000" height="4000"></figure>
+                    <figure class="pf-frame f4"><img loading="lazy" decoding="async" src="images/selects/web/R0012185.JPG" alt="Evening light on a timber-clad courtyard wall" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f5"><img loading="lazy" decoding="async" src="images/selects/web/R0012237.JPG" alt="Tree shadow across the gate" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f6"><img loading="lazy" decoding="async" src="images/selects/web/R0012318.JPG" alt="Roof beams and rafters" width="6000" height="4000"></figure>
+                    <figure class="pf-frame f7 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/R0012303.JPG" alt="Joinery at the top of the wooden gate" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f8"><img loading="lazy" decoding="async" src="images/selects/web/R0012106.JPG" alt="Vase and utensils on the kitchen counter" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f9"><img loading="lazy" decoding="async" src="images/selects/web/R0012150.JPG" alt="Dining table in sunlight" width="4000" height="6000"></figure>
+                </div>
+            </section>
+
+            <section class="pf-block pf-s25" aria-label="Section 2.5 — entry, garden and interiors">
+                <div class="pf-canvas" style="aspect-ratio: 1000 / 1886;">
                     <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011631.JPG" alt="Wood-clad entry ceiling and pendant at Hope Ranch" width="2400" height="1600"></figure>
-                    <figure class="pf-frame f2"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/Roll1_143683KM212005-R1-E028.jpg" alt="Dining nook table and chairs on film at Hope Ranch" width="1609" height="2400"></figure>
-                    <figure class="pf-frame f3"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011580.JPG" alt="Kitchen island and brass faucet at Hope Ranch" width="1600" height="2400"></figure>
-                    <figure class="pf-frame f4"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011588.JPG" alt="View through the Hope Ranch kitchen into the dining room" width="1600" height="2400"></figure>
-                    <figure class="pf-frame f5"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/Roll1_143683KM212005-R1-E013.jpg" alt="Hope Ranch kitchen and island on film" width="1609" height="2400"></figure>
-                    <figure class="pf-frame f6"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011556.JPG" alt="Wide courtyard elevation at Hope Ranch" width="2400" height="1600"></figure>
-                    <figure class="pf-frame f7"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011619.JPG" alt="Hope Ranch living room and fireplace" width="1600" height="2400"></figure>
+                    <figure class="pf-frame f2 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/R0012515.JPG" alt="Sunlight on the open studio doors" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f3"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/Roll1_143683KM212005-R1-E028.jpg" alt="Dining nook table and chairs on film at Hope Ranch" width="1609" height="2400"></figure>
+                    <figure class="pf-frame f4"><img loading="lazy" decoding="async" src="images/selects/web/R0012421.JPG" alt="Garden steps seen through the doorway" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f5"><img loading="lazy" decoding="async" src="images/selects/web/R0012391.JPG" alt="Stripes of sun on the courtyard wall" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f6"><img loading="lazy" decoding="async" src="images/selects/web/R0012411.JPG" alt="White rose above the stone path" width="4000" height="6000"></figure>
+                    <figure class="pf-frame f7"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011700.JPG" alt="Hope Ranch bedroom in deep window light" width="1600" height="2400"></figure>
                     <figure class="pf-frame f8"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011607.JPG" alt="Hope Ranch dining nook" width="1600" height="2400"></figure>
                     <figure class="pf-frame f9"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011720.JPG" alt="Covered Hope Ranch entry courtyard" width="2400" height="1600"></figure>
-                    <figure class="pf-frame f10"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011594.JPG" alt="Brass chandelier beneath the Hope Ranch ceiling" width="2400" height="1600"></figure>
-                    <figure class="pf-frame f11 pf-raised"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011642.JPG" alt="Skylights and pendant at Hope Ranch" width="1600" height="2400"></figure>
+                    <figure class="pf-frame f10"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011955.JPG" alt="Wood-paneled utility sink at Hope Ranch" width="1600" height="2400"></figure>
+                    <figure class="pf-frame f11 pf-raised"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011679.JPG" alt="Hope Ranch courtyard wall and tree shadow" width="1600" height="2400"></figure>
+                </div>
+            </section>
+
+            <section class="pf-block pf-bleed pf-s7" data-nav-theme="light" aria-label="Section 7 — glowing skylight">
+                <div class="pf-canvas" style="aspect-ratio: 1.499;">
+                    <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/selects/web/DSC05304.jpg" alt="Dark room with glowing skylight" width="2400" height="1603"></figure>
                 </div>
             </section>
 
@@ -507,27 +575,9 @@
             </section>
 
             <section class="pf-block pf-s5" aria-label="Section 5 — pendant ceiling">
-                <div class="pf-canvas" style="aspect-ratio: 0.861;">
+                <div class="pf-canvas" style="aspect-ratio: 1.5;">
                     <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/projects/el-monte/web/DSC04472.jpg" alt="Vaulted ceiling and pendant light" width="2400" height="1603"></figure>
                     <figure class="pf-frame f2 pf-raised"><img loading="lazy" decoding="async" src="images/projects/la-marina/web/DSC05049.jpg" alt="Dog resting beside a person in the afternoon light" width="2400" height="1603"></figure>
-                    <figure class="pf-frame f3"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011955.JPG" alt="Wood-paneled utility sink at Hope Ranch" width="1600" height="2400"></figure>
-                    <figure class="pf-frame f4"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/Roll1_143683KM212005-R1-E029.jpg" alt="Kitchen pendant and living room view on film at Hope Ranch" width="1609" height="2400"></figure>
-                    <figure class="pf-frame f5"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011958.JPG" alt="Vintage wall sconce at Hope Ranch" width="1600" height="2400"></figure>
-                </div>
-            </section>
-
-            <section class="pf-block pf-s6" aria-label="Section 6 — Hope Ranch exterior and material details">
-                <div class="pf-canvas" style="aspect-ratio: 0.95;">
-                    <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011566.JPG" alt="Hope Ranch side patio beneath a mature tree" width="1600" height="2400"></figure>
-                    <figure class="pf-frame f2"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011700.JPG" alt="Hope Ranch bedroom in deep window light" width="1600" height="2400"></figure>
-                    <figure class="pf-frame f3"><img loading="lazy" decoding="async" src="images/selects/web/R0010023.jpg" alt="Carved stone bench on the lawn" width="1600" height="2400"></figure>
-                    <figure class="pf-frame f4 pf-raised"><img loading="lazy" decoding="async" src="images/projects/hope-ranch/web/R0011679.JPG" alt="Hope Ranch courtyard wall and tree shadow" width="1600" height="2400"></figure>
-                </div>
-            </section>
-
-            <section class="pf-block pf-bleed pf-s7" data-nav-theme="light" aria-label="Section 7 — glowing skylight">
-                <div class="pf-canvas" style="aspect-ratio: 1.499;">
-                    <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/selects/web/DSC05304.jpg" alt="Dark room with glowing skylight" width="2400" height="1603"></figure>
                 </div>
             </section>
 
@@ -556,8 +606,8 @@
 
             <section class="pf-block pf-s11" aria-label="Section 11 — film palm, bedroom column and pond">
                 <div class="pf-canvas" style="aspect-ratio: 1.497;">
-                    <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/selects/web/000062160011.jpg" alt="Palm over the house on film" width="2400" height="1591"></figure>
-                    <figure class="pf-frame f2 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/000062160022.jpg" alt="Porch on film" width="2400" height="1591"></figure>
+                    <figure class="pf-frame f1"><img loading="lazy" decoding="async" src="images/selects/web/000062160011.jpg" alt="Palm over the house on film" width="1193" height="1800"></figure>
+                    <figure class="pf-frame f2 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/000062160022.jpg" alt="Porch on film" width="1193" height="1800"></figure>
                     <figure class="pf-frame f3"><img loading="lazy" decoding="async" src="images/projects/la-marina/web/R0010077.jpg" alt="Bedroom lamplight" width="1600" height="2400"></figure>
                     <figure class="pf-frame f4"><img loading="lazy" decoding="async" src="images/projects/la-marina/web/R0010078.jpg" alt="Glass shower and bath" width="1600" height="2400"></figure>
                     <figure class="pf-frame f5"><img loading="lazy" decoding="async" src="images/projects/la-marina/web/DSC04932.jpg" alt="Interior at dusk" width="2400" height="1603"></figure>
@@ -628,7 +678,7 @@
                     <figure class="pf-frame f3"><img loading="lazy" decoding="async" src="images/projects/el-monte/web/DSC04463.jpg" alt="Shadow across the tiles" width="2400" height="1603"></figure>
                     <figure class="pf-frame f4"><img loading="lazy" decoding="async" src="images/selects/web/R0009619.jpg" alt="Sunlit living room with fig tree" width="1600" height="2400"></figure>
                     <figure class="pf-frame f5"><img loading="lazy" decoding="async" src="images/projects/el-monte/web/000062150007.jpg" alt="Dog at the doorway on film" width="2400" height="1591"></figure>
-                    <figure class="pf-frame f6 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/000062170032.jpg" alt="Potted plant on film" width="2400" height="1591"></figure>
+                    <figure class="pf-frame f6 pf-raised"><img loading="lazy" decoding="async" src="images/selects/web/000062170032.jpg" alt="Potted plant on film" width="1193" height="1800"></figure>
                 </div>
             </section>
 
@@ -703,7 +753,7 @@
         </section>
 
         <!-- Crew marquee strip (extension of About section) -->
-        <section class="crew-strip crew-strip-about" aria-label="Crew and construction photos">
+        <section id="work-in-progress" class="crew-strip crew-strip-about" aria-label="Crew and construction photos">
             <h2 class="crew-strip-title">Work in Progress</h2>
             <div class="crew-strip-stage">
                 <button type="button" class="crew-strip-nav crew-strip-prev" aria-label="Scroll left">
@@ -789,7 +839,7 @@
         <p class="footer-copyright">&copy; Nick Mason Construction Co.</p>
     </footer>
 
-    <script src="js/portfolio-images.js?v=1"></script>
+    <script src="js/portfolio-images.js?v=3"></script>
     <script src="js/main.js?v=page-turn-7"></script>
     <script>
         // Homepage nav: color follows the active spread; visibility follows scroll intent.
@@ -843,6 +893,16 @@
             }
         }
 
+        // On phones the strip's direct link leaves contact text under
+        // the logo. Match a normal scroll down until the user scrolls up.
+        function updateAnchorNav() {
+            if (touchNav.matches && location.hash === '#work-in-progress') {
+                hideNav();
+            } else {
+                showNav();
+            }
+        }
+
         function isNavPinned() {
             return Boolean(
                 isLayoutEditMode ||
@@ -883,9 +943,7 @@
             if (currentScrollY <= navHideAfter) {
                 showNav();
             } else if (Math.abs(scrollDelta) > window.innerHeight * 2) {
-                // anchor teleports (About link, logo) land with the nav
-                // greeting you, not mid-hide
-                showNav();
+                updateAnchorNav();
             } else if (scrollDelta > navScrollDelta) {
                 hideNav();
             } else if (scrollDelta < -navScrollDelta) {
@@ -936,11 +994,12 @@
         });
         window.addEventListener('pageshow', () => {
             lastScrollY = Math.max(window.scrollY || window.pageYOffset || 0, 0);
+            if (location.hash === '#work-in-progress') updateAnchorNav();
             updateNavColor();
             updateNavVisibility();
         });
         window.addEventListener('hashchange', () => {
-            showNav();
+            updateAnchorNav();
             updateNavColor();
         });
         window.addEventListener('mousemove', revealNavOnPointerMove, { passive: true });
@@ -981,7 +1040,7 @@
         });
     </script>
 
-    <!-- Crew Strip: auto-scroll + arrows, pauses only during active touch/drag/wheel -->
+    <!-- Crew Strip: automatic drift, drag, native touch scrolling and arrows -->
     <script>
         (() => {
             const stage = document.querySelector('.crew-strip-stage');
@@ -995,6 +1054,8 @@
             const VELOCITY_EASING = 0.04; // per-frame approach to target (fluid ramp in/out)
             const INTERACTION_COOLDOWN_MS = 600;
             const ARROW_SCROLL_PX = 400;
+            const COAST_MS = 310; // exponential decay time for a mouse flick
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
             // Keep the authored set in the middle, with an aria-hidden copy on
             // either side. Starting in the middle gives native wheel, touch,
@@ -1023,8 +1084,12 @@
             let trailingStart = 0;
             let hasCentered = false;
             let isTouching = false;
+            let touchScrolling = false;
+            let drag = null;
+            let coastVelocity = 0; // px/ms, independent of display refresh rate
+            let lastFrame = 0;
             let interactionUntil = 0;
-            let autoVelocity = 0; // eases toward activeTickPx or 0
+            let autoVelocity = 0;
             let rafId = null;
 
             // Feature-detect fractional scrollLeft support. Safari (mobile +
@@ -1081,54 +1146,100 @@
                 activeTickPx = supportsFractional ? AUTO_PX_PER_TICK : 1;
             };
 
-            const shouldPause = () =>
-                isTouching || Date.now() < interactionUntil;
-
-            const tick = () => {
-                const target = shouldPause() ? 0 : activeTickPx;
-                if (supportsFractional !== false) {
-                    // Fractional path (Safari, desktop): eased sub-pixel motion.
-                    autoVelocity += (target - autoVelocity) * VELOCITY_EASING;
-                } else {
-                    // Integer path (mobile Chromium): snap to target, 1px/frame.
-                    autoVelocity = target;
-                }
-                if (cycleWidth > 0 && Math.abs(autoVelocity) > 0.001) {
-                    let next = viewport.scrollLeft + autoVelocity;
-                    while (next >= trailingStart) next -= cycleWidth;
-                    while (next < leadingStart) next += cycleWidth;
-                    viewport.scrollLeft = next;
-                }
-                rafId = requestAnimationFrame(tick);
+            const advance = delta => {
+                if (cycleWidth <= 0) return;
+                let next = viewport.scrollLeft + delta;
+                while (next >= trailingStart) next -= cycleWidth;
+                while (next <= leadingStart) next += cycleWidth;
+                viewport.scrollLeft = next;
             };
 
             const bumpCooldown = () => {
-                interactionUntil = Date.now() + INTERACTION_COOLDOWN_MS;
+                interactionUntil = performance.now() + INTERACTION_COOLDOWN_MS;
             };
 
-            stage.addEventListener('touchstart', () => { isTouching = true; }, { passive: true });
-            stage.addEventListener('touchend', () => { isTouching = false; bumpCooldown(); }, { passive: true });
-            stage.addEventListener('touchcancel', () => { isTouching = false; }, { passive: true });
+            const tick = now => {
+                rafId = requestAnimationFrame(tick);
+                if (drag || isTouching) return;
+                if (coastVelocity) {
+                    const elapsed = Math.max(0, Math.min(50, now - lastFrame));
+                    lastFrame = now;
+                    const decay = Math.exp(-elapsed / COAST_MS);
+                    advance(coastVelocity * COAST_MS * (1 - decay));
+                    coastVelocity *= decay;
+                    if (Math.abs(coastVelocity) < 0.04) coastVelocity = 0;
+                    return;
+                }
+                if (now < interactionUntil) return;
+                touchScrolling = false;
+                autoVelocity = supportsFractional
+                    ? autoVelocity + (activeTickPx - autoVelocity) * VELOCITY_EASING
+                    : activeTickPx;
+                advance(autoVelocity);
+            };
 
-            // Wheel / trackpad: don't pause - let native scroll momentum blend with
-            // the baseline drift so interaction feels fluid instead of stop/start.
+            // Capture the mouse so a fast drag can finish outside the strip.
+            viewport.addEventListener('pointerdown', event => {
+                if (event.pointerType === 'touch' || !event.isPrimary || event.button !== 0) return;
+                event.preventDefault();
+                viewport.setPointerCapture(event.pointerId);
+                viewport.classList.add('is-dragging');
+                autoVelocity = coastVelocity = 0;
+                viewport.scrollTo({ left: viewport.scrollLeft, behavior: 'instant' });
+                drag = { id: event.pointerId, x: event.clientX, time: event.timeStamp, velocity: 0 };
+            });
+
+            viewport.addEventListener('pointermove', event => {
+                if (event.pointerId !== drag?.id) return;
+                const dx = drag.x - event.clientX;
+                const elapsed = Math.max(5, event.timeStamp - drag.time);
+                // Smooth recent samples, dropping stale velocity after a hold.
+                const weight = 1 - Math.exp(-elapsed / 40);
+                drag.velocity += (dx / elapsed - drag.velocity) * weight;
+                drag.x = event.clientX;
+                drag.time = event.timeStamp;
+                advance(dx);
+            });
+
+            const endDrag = event => {
+                if (!drag || (event.type !== 'blur' && event.pointerId !== drag.id)) return;
+                if (event.type === 'pointerup' && !reducedMotion.matches && event.timeStamp - drag.time < 90) {
+                    coastVelocity = Math.max(-4, Math.min(4, drag.velocity));
+                    lastFrame = performance.now();
+                }
+                drag = null;
+                viewport.classList.remove('is-dragging');
+                bumpCooldown();
+            };
+            viewport.addEventListener('pointerup', endDrag);
+            viewport.addEventListener('pointercancel', endDrag);
+            viewport.addEventListener('lostpointercapture', endDrag);
+            window.addEventListener('blur', endDrag);
+
+            // Leave finger swipes and their momentum to the browser. Wait for
+            // the last native scroll event before restarting the drift.
+            stage.addEventListener('touchstart', () => {
+                autoVelocity = coastVelocity = 0;
+                isTouching = touchScrolling = true;
+            }, { passive: true });
+            const endTouch = event => {
+                isTouching = event.touches.length > 0;
+                bumpCooldown();
+            };
+            stage.addEventListener('touchend', endTouch, { passive: true });
+            stage.addEventListener('touchcancel', endTouch, { passive: true });
+            viewport.addEventListener('wheel', () => { coastVelocity = 0; }, { passive: true });
 
             viewport.addEventListener('scroll', () => {
-                if (cycleWidth <= 0) return;
-
-                let next = viewport.scrollLeft;
-                while (next <= leadingStart) next += cycleWidth;
-                while (next >= trailingStart) next -= cycleWidth;
-
-                if (Math.abs(next - viewport.scrollLeft) > 0.01) {
-                    viewport.scrollLeft = next;
-                }
+                if (touchScrolling && !isTouching) bumpCooldown();
+                const left = viewport.scrollLeft;
+                if (left <= leadingStart || left >= trailingStart) advance(0);
             }, { passive: true });
 
             const scrollByWrapped = delta => {
                 // Let the browser own the smooth arrow animation; any active
                 // autoplay write would otherwise cancel it on the next frame.
-                autoVelocity = 0;
+                autoVelocity = coastVelocity = 0;
                 if (cycleWidth > 0) {
                     const destination = viewport.scrollLeft + delta;
                     if (destination <= leadingStart) {
@@ -1255,8 +1366,10 @@
                 // the lap pieces (elevated z-index in the geometry above);
                 // k scales amplitude so layers move at different rates
                 const FLOATS = [
-                    ['.pf-s1 .f2', 1], ['.pf-s25 .f11', 1], ['.pf-s3 .f2', 1],
-                    ['.pf-s5 .f2', 1], ['.pf-s6 .f4', 1],
+                    ['.pf-s1 .f2', 1], ['.pf-interiors .f4', 1],
+                    ['.pf-courtyard .f3', 1], ['.pf-courtyard .f7', 1],
+                    ['.pf-s25 .f2', 1], ['.pf-s25 .f11', 1],
+                    ['.pf-s3 .f2', 1], ['.pf-s5 .f2', 1],
                     ['.pf-s8 .f8', 1], ['.pf-s10 .f3', 1], ['.pf-s11 .f2', 1],
                     ['.pf-s11 .f7', 1], ['.pf-s14 .f2', 1], ['.pf-s16 .f2', 1],
                     ['.pf-s18 .f4', 1], ['.pf-s19 .f6', 1], ['.pf-s21a .f3', 1],
